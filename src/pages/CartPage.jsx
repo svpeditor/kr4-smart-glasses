@@ -54,7 +54,7 @@ export default function CartPage() {
                 <img
                   className="cart-item__img"
                   src={import.meta.env.BASE_URL + item.image}
-                  alt={item.title}
+                  alt={`Умные очки ${item.title} (${item.color})`}
                 />
                 <div className="cart-item__info">
                   <Link className="cart-item__title" to={`/product/${item.id}`}>{item.title}</Link>

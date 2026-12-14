@@ -1,29 +1,32 @@
 import { Link } from 'react-router-dom';
-import { ClockIcon, MailIcon, PhoneIcon, PinIcon } from './Icons';
+import { ClockIcon, LogoIcon, MailIcon, PhoneIcon, PinIcon } from './Icons';
 
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer__grid">
-        <div>
-          <h2 className="footer__title">Spectra</h2>
+        <div className="footer__brand">
+          <Link className="footer__logo" to="/">
+            <LogoIcon />
+            <span>Spectra</span>
+          </Link>
           <p className="footer__text">
             Специализированный магазин умных очков, AR-дисплеев и аудио-оптики с доставкой и гарантией.
           </p>
         </div>
 
-        <div>
+        <div className="footer__col">
           <h2 className="footer__title">Страницы</h2>
           <ul className="footer__links">
             <li><Link to="/">Главная</Link></li>
             <li><Link to="/catalog">Каталог</Link></li>
+            <li><Link to="/about">О нас</Link></li>
             <li><Link to="/cart">Корзина</Link></li>
-            <li><Link to="/checkout">Оформление</Link></li>
             <li><Link to="/contacts">Контакты</Link></li>
           </ul>
         </div>
 
-        <div>
+        <div className="footer__col">
           <h2 className="footer__title">Контакты</h2>
           <p className="footer__contact">
             <PinIcon />

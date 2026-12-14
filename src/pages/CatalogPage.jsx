@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Breadcrumbs from '../components/Breadcrumbs';
 import ProductCard from '../components/ProductCard';
@@ -23,14 +23,19 @@ export default function CatalogPage() {
   const [onlyAvailable, setOnlyAvailable] = useState(false);
   const [onlyFavs, setOnlyFavs] = useState(false);
 
+  useEffect(() => {
+    const qParam = searchParams.get('q');
+    const cParam = searchParams.get('cat');
+    if (qParam !== null) setQuery(qParam);
+    if (cParam !== null) setCategory(cParam);
+  }, [searchParams]);
+
   function handleCategoryChange(val) {
     setCategory(val);
-    if (val === 'all') {
-      searchParams.delete('cat');
-    } else {
-      searchParams.set('cat', val);
-    }
-    setSearchParams(searchParams);
+    const next = new URLSearchParams(searchParams);
+    if (val === 'all') next.delete('cat');
+    else next.set('cat', val);
+    setSearchParams(next);
   }
 
   function handleReset() {
@@ -48,7 +53,12 @@ export default function CatalogPage() {
       if (category !== 'all' && p.category !== category) return false;
       if (onlyAvailable && !p.isAvailable) return false;
       if (onlyFavs && !favs.includes(p.id)) return false;
-      if (q && !p.title.toLowerCase().includes(q) && !p.shortDesc.toLowerCase().includes(q) && !p.brand.toLowerCase().includes(q)) {
+      if (
+        q &&
+        !p.title.toLowerCase().includes(q) &&
+        !p.shortDesc.toLowerCase().includes(q) &&
+        !p.brand.toLowerCase().includes(q)
+      ) {
         return false;
       }
       return true;
@@ -75,7 +85,7 @@ export default function CatalogPage() {
               id="cat-search"
               className="form-input"
               type="search"
-              placeholder="Например, Even G2 или Meta..."
+              placeholder="Например, Even G2"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
@@ -148,7 +158,7 @@ export default function CatalogPage() {
             </div>
           )}
 
-          <div className="grid-3">
+          <div className="grid-catalog">
             {filtered.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}

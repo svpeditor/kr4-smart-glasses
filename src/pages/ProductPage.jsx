@@ -44,7 +44,7 @@ export default function ProductPage() {
           <img
             className="product-detail__img"
             src={import.meta.env.BASE_URL + product.image}
-            alt={product.title}
+            alt={product.alt || product.title}
           />
         </div>
 

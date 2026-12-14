@@ -10,11 +10,22 @@
 - Чистый CSS без сторонних UI-фреймворков и без Bootstrap
 - Хранение корзины, избранного, заказов, темы и режима доступности в `localStorage`
 
+## 8 основных функций и доработок
+1. Поиск по сайту (выпадающий поиск в шапке с подсказками + поиск в каталоге)
+2. Версия для слабовидящих (иконка глаза в шапке)
+3. Тёмная и светлая тема (иконка луны/солнца в шапке)
+4. Избранное (сердечки на карточках, счётчик в шапке, раздел в ЛК и фильтр)
+5. Корзина (`+ / -`, удаление, пересчёт суммы и оформление заказа)
+6. Промокоды (`SMART10` и `OPTIC1500`)
+7. Анимация метрик с нуля и увеличение фото при наведении мыши
+8. Личный кабинет (вход/регистрация, история заказов) и всплывающие уведомления
+
 ## Структура `src/`
 - `context/ShopContext.jsx` — загрузка `public/products.json`, корзина, избранное, заказы, авторизация, тема, уведомления
+- `utils/catalogTools.js` — функции обработки каталога с выводом в консоль (`getCatalogSummary`, `findProductsByCategory`)
 - `components/` — `Header`, `Footer`, `ProductCard`, `Breadcrumbs`, `ToastList`, `Icons`
-- `pages/` — `HomePage`, `CatalogPage`, `ProductPage`, `CartPage`, `CheckoutPage`, `AccountPage`, `ContactsPage`, `NotFoundPage`
-- `styles/main.css` — адаптивные стили, тёмная тема и версия для слабовидящих
+- `pages/` — `HomePage`, `CatalogPage`, `AboutPage`, `ProductPage`, `CartPage`, `CheckoutPage`, `AccountPage`, `ContactsPage`, `NotFoundPage`
+- `styles/main.css` — адаптивные стили (попарная сетка в мобильной версии), тёмная тема и версия для слабовидящих
 
 ## Запуск
 ```bash

@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "postbuild": "cp dist/index.html dist/404.html && for d in catalog cart checkout account contacts; do mkdir -p dist/$d && cp dist/index.html dist/$d/index.html; done",
+    "postbuild": "cp dist/index.html dist/404.html && for d in catalog about cart checkout account contacts; do mkdir -p dist/$d && cp dist/index.html dist/$d/index.html; done",
     "deploy": "gh-pages -d dist --nojekyll"
   },
   "dependencies": {

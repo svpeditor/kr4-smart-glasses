@@ -66,18 +66,40 @@ export default function ContactsPage() {
         <div className="social-bar">
           <span className="social-bar__title">Мы в соцсетях:</span>
           <div className="social-links">
-            <a className="social-link" href="https://t.me/" target="_blank" rel="noopener noreferrer">
+            <a className="social-link" href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="Telegram канал Spectra">
               <TelegramIcon />
               <span>Telegram</span>
             </a>
-            <a className="social-link" href="https://vk.com/" target="_blank" rel="noopener noreferrer">
+            <a className="social-link" href="https://vk.com/" target="_blank" rel="noopener noreferrer" aria-label="Группа Spectra ВКонтакте">
               <VkIcon />
               <span>ВКонтакте</span>
             </a>
-            <a className="social-link" href="https://youtube.com/" target="_blank" rel="noopener noreferrer">
+            <a className="social-link" href="https://youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube канал Spectra">
               <YouTubeIcon />
               <span>YouTube</span>
             </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <h2 className="section__title">Как добраться и карта</h2>
+        <div className="split-block">
+          <div className="split-block__text box">
+            <h3>Маршрут от метро</h3>
+            <p>
+              <strong>От м. Пушкинская / Тверская / Чеховская:</strong> выход № 3 в сторону Тверской улицы, 3 минуты пешком вдоль здания издательства «Известия».
+            </p>
+            <p>
+              <strong>Вход:</strong> через арку во внутренний двор, правый подъезд, 2-й этаж, офис 204. Для автомобилей рядом есть городская парковка на ул. Малая Дмитровка.
+            </p>
+          </div>
+          <div className="map-box">
+            <iframe
+              title="Интерактивная карта: шоурум умных очков Spectra на Тверской 18"
+              src="https://yandex.ru/map-widget/v1/?ll=37.606198%2C55.764790&z=16&pt=37.606198%2C55.764790%2Cpm2blm"
+              loading="lazy"
+            />
           </div>
         </div>
       </section>

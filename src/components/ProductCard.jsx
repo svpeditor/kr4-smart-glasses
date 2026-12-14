@@ -13,7 +13,7 @@ export default function ProductCard({ product }) {
           <img
             className="card__img"
             src={import.meta.env.BASE_URL + product.image}
-            alt={product.title}
+            alt={product.alt || product.title}
             loading="lazy"
           />
         </Link>

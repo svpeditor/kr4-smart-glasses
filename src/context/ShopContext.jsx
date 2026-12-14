@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react';
+import { findProductsByCategory, getCatalogSummary } from '../utils/catalogTools';
 
 const ShopContext = createContext(null);
 
@@ -55,6 +56,8 @@ export function ShopProvider({ children }) {
       .then((data) => {
         setProducts(data);
         setError('');
+        console.log('Сводка каталога (практика 15):', getCatalogSummary(data));
+        console.log('AR-модели в наличии (практика 15):', findProductsByCategory(data, 'ar'));
       })
       .catch((err) => {
         if (err.name !== 'AbortError') setError(err.message || 'Ошибка загрузки');

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useShop } from '../context/ShopContext';
 import ProductCard from '../components/ProductCard';
+import { useShop } from '../context/ShopContext';
 
 function StatCounter({ target, suffix = '', label }) {
   const [value, setValue] = useState(0);
@@ -66,7 +66,7 @@ export default function HomePage() {
           <img
             className="hero__img"
             src={import.meta.env.BASE_URL + 'images/hero-glasses.jpg'}
-            alt="Умные AR-очки Spectra"
+            alt="Титановые умные AR-очки Spectra нового поколения на светлом рабочем столе"
           />
         </div>
       </section>
@@ -95,7 +95,7 @@ export default function HomePage() {
         {loading ? (
           <p>Загрузка моделей...</p>
         ) : (
-          <div className="grid-3">
+          <div className="grid-products">
             {popular.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
@@ -104,19 +104,55 @@ export default function HomePage() {
       </section>
 
       <section className="section">
-        <h2 className="section__title">Почему выбирают Spectra</h2>
+        <h2 className="section__title">Как выбрать умные очки</h2>
         <div className="grid-3">
           <div className="feature-box">
-            <h3>Оригинальная оптика</h3>
-            <p>Работаем напрямую с поставщиками Even Realities, XREAL, Rokid, VITURE и Meta.</p>
+            <h3>AR-дисплей (Even G2, Rokid)</h3>
+            <p>Для уведомлений, телесуфлёра, навигации и синхронного перевода прямо перед глазами.</p>
           </div>
           <div className="feature-box">
-            <h3>Диоптрийная поддержка</h3>
-            <p>Подбираем магнитные вставки и линзы по рецепту для большинства AR-моделей.</p>
+            <h3>С камерой (Ray-Ban Meta)</h3>
+            <p>Для съёмки фото и видео от первого лица, звонков и голосового ИИ-помощника в дороге.</p>
           </div>
           <div className="feature-box">
-            <h3>Проверка перед покупкой</h3>
-            <p>Можно протестировать дисплей, звук и посадку в нашем шоуруме на Тверской.</p>
+            <h3>XR-экраны (XREAL, VITURE)</h3>
+            <p>Виртуальный 140-дюймовый монитор для фильмов, работы с ноутбуком и игр на Steam Deck.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <h2 className="section__title">Отзывы покупателей</h2>
+        <div className="grid-3">
+          <blockquote className="review-card">
+            <p>«Взял Even Realities G2 для выступлений и поездок. Лёгкие как обычные очки, переводчик реально выручает».</p>
+            <cite>Артём К., Москва</cite>
+          </blockquote>
+          <blockquote className="review-card">
+            <p>«Заказал Ray-Ban Meta Wayfarer — доставили в тот же день, помогли с настройкой приложения».</p>
+            <cite>Михаил С., Санкт-Петербург</cite>
+          </blockquote>
+          <blockquote className="review-card">
+            <p>«XREAL One Pro подключил к ноутбуку в самолёте: картинка 120 Гц чёткая, звук Bose отличный».</p>
+            <cite>Екатерина В., Казань</cite>
+          </blockquote>
+        </div>
+      </section>
+
+      <section className="section">
+        <h2 className="section__title">Сервис и ответы на вопросы</h2>
+        <div className="grid-3">
+          <div className="feature-box">
+            <h3>Линзы с диоптриями</h3>
+            <p>Для Even Realities, Rokid и Ray-Ban Meta можно установить оптические вставки или линзы по вашему рецепту.</p>
+          </div>
+          <div className="feature-box">
+            <h3>Совместимость со смартфоном</h3>
+            <p>Все AR- и аудио-очки работают с iOS и Android, а XR-дисплеи подключаются по USB-C DisplayPort.</p>
+          </div>
+          <div className="feature-box">
+            <h3>Примерка перед покупкой</h3>
+            <p>В шоуруме на Тверской 18 можно сравнить яркость дисплеев, вес оправ и посадку нескольких моделей сразу.</p>
           </div>
         </div>
       </section>
