@@ -26,10 +26,14 @@
 - `components/` — `Header`, `Footer`, `ProductCard`, `Breadcrumbs`, `ToastList`, `Icons`
 - `pages/` — `HomePage`, `CatalogPage`, `AboutPage`, `ProductPage`, `CartPage`, `CheckoutPage`, `AccountPage`, `ContactsPage`, `NotFoundPage`
 - `styles/main.css` — адаптивные стили (попарная сетка в мобильной версии), тёмная тема и версия для слабовидящих
+- `backend/main.go` — модуль на языке Go (`.go`) с двумя функциями обработки каталога (`getCatalogSummary`, `findProductsByCategory`) и выводом в консоль
 
 ## Запуск
 ```bash
 npm install
 npm run dev
 npm run build
+
+# Запуск Go-функций (вывод в консоль)
+cd backend && go run main.go
 ```
