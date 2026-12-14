@@ -51,7 +51,8 @@ function PageHelper() {
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
-    const seo = SEO_PAGES[pathname];
+    const cleanPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+    const seo = SEO_PAGES[cleanPath];
     if (seo) {
       document.title = seo.title;
       const meta = document.querySelector('meta[name="description"]');
