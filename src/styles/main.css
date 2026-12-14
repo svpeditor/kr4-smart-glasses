@@ -1197,8 +1197,27 @@ a {
 }
 
 @media (max-width: 767px) {
+  .footer__grid {
+    grid-template-columns: 0.78fr 1.22fr;
+    gap: 18px 12px;
+  }
   .footer__brand {
+    grid-column: 1 / -1;
     text-align: center;
+  }
+  .footer__col {
+    min-width: 0;
+  }
+  .footer__title {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  .footer__links,
+  .footer__contact {
+    font-size: 13px;
+  }
+  .footer__contact a {
+    overflow-wrap: anywhere;
   }
   .footer__logo {
     justify-content: center;
